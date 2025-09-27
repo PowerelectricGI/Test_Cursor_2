@@ -436,6 +436,11 @@ function renderGames() {
 // 이벤트 리스너 등록
 function initializeEventListeners() {
     // 새 게임 추가 버튼
+    const cancelBtn = document.querySelector('.btn-cancel');
+    if(cancelBtn) {
+        cancelBtn.addEventListener('click', closeModal);
+    }
+
     DOM.addGameBtn.addEventListener('click', openAddModal);
     
     // 모달 닫기 버튼

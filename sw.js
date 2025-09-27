@@ -1,11 +1,15 @@
 // Service Worker for PWA
 const CACHE_NAME = 'drinking-games-v1';
+// GitHub Pages 배포를 위한 경로 설정. '/저장소이름/' 형태로 설정합니다.
+const REPO_NAME = '/Test_Cursor_2/';
+
 const urlsToCache = [
-  './',
-  './index.html',
-  './style.css',
-  './script.js',
-  './manifest.json'
+  REPO_NAME,
+  `${REPO_NAME}index.html`,
+  `${REPO_NAME}style.css`,
+  `${REPO_NAME}script.js`,
+  `${REPO_NAME}manifest.json`,
+  // 여기에 아이콘 파일들도 추가하면 좋습니다. 예: `${REPO_NAME}icon-192.png`
 ];
 
 // 설치 이벤트
