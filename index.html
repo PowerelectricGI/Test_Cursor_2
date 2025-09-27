@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="술게임 모음">
+    <meta name="description" content="친구들과 함께 즐기는 재미있는 한국 술게임들을 소개합니다">
+    <meta name="keywords" content="술게임, 한국게임, 친구게임, 파티게임">
+    
+    <!-- PWA 아이콘들 -->
+    <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="icon-16.png">
+    <link rel="manifest" href="manifest.json">
+    
+    <title>한국의 술게임 모음</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- iOS Safari 최적화 -->
+    <meta name="format-detection" content="telephone=no">
+    <meta name="msapplication-tap-highlight" content="no">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🍻 한국의 술게임 모음 🍻</h1>
+            <p>친구들과 함께 즐기는 재미있는 술게임들을 소개합니다!</p>
+            <button class="add-game-btn">➕ 새로운 게임 추가하기</button>
+        </div>
+
+        <div class="warning">
+            <h3>⚠️ 주의사항</h3>
+            <p>술게임은 재미를 위한 것이지만, 과음은 건강에 해로우니 적당히 즐기세요! 🚫</p>
+        </div>
+
+        <div class="games-grid" id="gamesGrid">
+            <!-- 게임들이 여기에 동적으로 추가됩니다 -->
+        </div>
+
+        <div class="footer">
+            <h3>🍻 즐거운 술자리 되세요! 🍻</h3>
+            <p>적당한 음주와 함께 안전하게 게임을 즐기시기 바랍니다.</p>
+            <p style="margin-top: 10px; font-size: 0.9rem; opacity: 0.8;">
+                ⚠️ 미성년자는 술을 마실 수 없습니다 | 🚗 음주운전은 절대 금지입니다
+            </p>
+        </div>
+    </div>
+
+    <!-- 게임 추가/수정 모달 -->
+    <div id="gameModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle">새로운 게임 추가</h2>
+            <form id="gameForm">
+                <div class="form-group">
+                    <label for="gameTitle">게임 이름:</label>
+                    <input type="text" id="gameTitle" name="title" required>
+                </div>
+                <div class="form-group">
+                    <label for="gameEmoji">이모지:</label>
+                    <input type="text" id="gameEmoji" name="emoji" placeholder="🍻">
+                </div>
+                <div class="form-group">
+                    <label for="gameDescription">게임 설명:</label>
+                    <textarea id="gameDescription" name="description" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="gameDifficulty">난이도:</label>
+                    <select id="gameDifficulty" name="difficulty" required>
+                        <option value="easy">쉬움</option>
+                        <option value="medium">보통</option>
+                        <option value="hard">어려움</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>음성 설명:</label>
+                    <div class="voice-recording" id="voiceRecording">
+                        <div class="voice-status" id="voiceStatus">음성 녹음이 없습니다</div>
+                        <div class="voice-controls">
+                            <button type="button" class="btn btn-record" id="recordBtn">
+                                🎤 녹음 시작
+                            </button>
+                            <button type="button" class="btn btn-stop" id="stopBtn" style="display: none;">
+                                ⏹️ 녹음 중지
+                            </button>
+                            <button type="button" class="btn btn-play" id="playBtn" style="display: none;">
+                                ▶️ 재생
+                            </button>
+                        </div>
+                        <div class="audio-player" id="audioPlayer" style="display: none;">
+                            <audio controls id="audioElement"></audio>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>게임 방법:</label>
+                    <ul id="rulesList" class="rules-list">
+                        <li>
+                            <input type="text" placeholder="게임 방법을 입력하세요" required>
+                            <button type="button" class="remove-rule">-</button>
+                        </li>
+                    </ul>
+                    <button type="button" class="add-rule">+ 규칙 추가</button>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancel">취소</button>
+                    <button type="submit" class="btn-save">저장</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
